@@ -1,6 +1,7 @@
 # Gym fitness training website
 
-Created with [Omma](https://omma.build)
+Created with [Omma]
+live link :https://omma.build/p/gym-fitness-training-website-tjsfpq
 
 ## Setup
 
