@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gim — Move Better</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0d0d0d;
+      --white: #f5f0eb;
+      --accent: #c8f04b;
+      --gray: #1a1a1a;
+      --mid: #2e2e2e;
+      --text-muted: #7a7a7a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 60px;
+      mix-blend-mode: normal;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 4px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--white);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 1; }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--black) !important;
+      opacity: 1 !important;
+      padding: 10px 24px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: #b8de3a !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0d0d0d 40%, #1a1a00 100%);
+    }
+
+    .hero-circle {
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,240,75,0.12) 0%, transparent 70%);
+    }
+
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 79px,
+        rgba(255,255,255,0.03) 79px,
+        rgba(255,255,255,0.03) 80px
+      );
+    }
+
+    .hero-tag {
+      position: relative;
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      position: relative;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 14rem);
+      line-height: 0.9;
+      letter-spacing: 2px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-bottom {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 40px;
+    }
+
+    .hero-desc {
+      max-width: 340px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(245,240,235,0.6);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 60px;
+    }
+
+    .stat-item { text-align: right; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-top: 4px;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      overflow: hidden;
+      border-top: 1px solid var(--mid);
+      border-bottom: 1px solid var(--mid);
+      padding: 20px 0;
+      background: var(--gray);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 60px;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 3px;
+      white-space: nowrap;
+      opacity: 0.6;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── CLASSES ── */
+    .classes {
+      padding: 120px 60px;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 1;
+      margin-bottom: 60px;
+    }
+
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .class-card {
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--gray);
+    }
+
+    .class-card-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s ease;
+    }
+
+    .class-card:hover .class-card-bg {
+      transform: scale(1.05);
+    }
+
+    .card-strength .class-card-bg { background: linear-gradient(160deg, #1a1a1a, #2a1500); }
+    .card-cardio .class-card-bg { background: linear-gradient(160deg, #1a1a1a, #001a00); }
+    .card-yoga .class-card-bg { background: linear-gradient(160deg, #1a1a1a, #00001a); }
+
+    .card-num {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(255,255,255,0.05);
+      line-height: 1;
+    }
+
+    .card-icon {
+      position: absolute;
+      top: 32px;
+      left: 32px;
+      font-size: 2rem;
+    }
+
+    .card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+    }
+
+    .card-tag {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .card-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      opacity: 0.5;
+      line-height: 1.6;
+    }
+
+    .card-arrow {
+      position: absolute;
+      bottom: 32px;
+      right: 32px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(200,240,75,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--accent);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .class-card:hover .card-arrow {
+      background: var(--accent);
+      color: var(--black);
+      border-color: var(--accent);
+    }
+
+    /* ── CTA STRIP ── */
+    .cta-strip {
+      background: var(--accent);
+      color: var(--black);
+      padding: 80px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cta-strip h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 1;
+      max-width: 600px;
+    }
+
+    .cta-btn {
+      background: var(--black);
+      color: var(--white);
+      padding: 18px 44px;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .cta-btn:hover {
+      background: var(--gray);
+    }
+
+    /* ── TRAINERS ── */
+    .trainers {
+      padding: 120px 60px;
+    }
+
+    .trainers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .trainer-card {
+      background: var(--gray);
+      padding: 40px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .trainer-card:hover { background: var(--mid); }
+
+    .trainer-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+    }
+
+    .av-1 { background: linear-gradient(135deg, #c8f04b22, #c8f04b55); }
+    .av-2 { background: linear-gradient(135deg, #f04b4b22, #f04b4b55); }
+    .av-3 { background: linear-gradient(135deg, #4b8ff022, #4b8ff055); }
+    .av-4 { background: linear-gradient(135deg, #f0a84b22, #f0a84b55); }
+
+    .trainer-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .trainer-role {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .trainer-bio {
+      font-size: 0.8rem;
+      line-height: 1.7;
+      opacity: 0.5;
+    }
+
+    /* ── PRICING ── */
+    .pricing {
+      padding: 120px 60px;
+      background: var(--gray);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .price-card {
+      background: var(--black);
+      padding: 52px 40px;
+      position: relative;
+    }
+
+    .price-card.featured {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    .price-tier {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 32px;
+    }
+
+    .price-card.featured .price-tier { opacity: 0.7; }
+
+    .price-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .price-period {
+      font-size: 0.75rem;
+      opacity: 0.5;
+      margin-bottom: 40px;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 48px;
+    }
+
+    .price-features li {
+      font-size: 0.85rem;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .price-card.featured .price-features li {
+      border-bottom-color: rgba(0,0,0,0.1);
+    }
+
+    .check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(200,240,75,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .price-card.featured .check {
+      background: rgba(0,0,0,0.15);
+      color: var(--black);
+    }
+
+    .plan-btn {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid rgba(200,240,75,0.3);
+      background: transparent;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .price-card.featured .plan-btn {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .plan-btn:hover { background: rgba(200,240,75,0.1); }
+    .price-card.featured .plan-btn:hover { background: #1a1a1a; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 60px;
+      border-top: 1px solid var(--mid);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 4px;
+      color: var(--accent);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--white);
+      opacity: 0.4;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      transition: opacity 0.2s;
+    }
+
+    .footer-links a:hover { opacity: 1; }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      opacity: 0.3;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 24px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 0 24px 60px; }
+      .hero-stats { gap: 30px; }
+      .classes, .trainers, .pricing { padding: 80px 24px; }
+      .classes-grid { grid-template-columns: 1fr; }
+      .trainers-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .cta-strip { flex-direction: column; gap: 32px; padding: 60px 24px; text-align: center; }
+      footer { flex-direction: column; gap: 24px; padding: 40px 24px; text-align: center; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; gap: 32px; }
+      .hero-stats { align-self: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">GIM</div>
+    <ul class="nav-links">
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#" class="nav-cta">Join Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-tag">Est. 2026 — Urban Fitness Studio</div>
+    <h1 class="hero-title">
+      MOVE<br><span>LIKE</span><br>FIRE
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        A space built for people who take training seriously. No distractions — just sweat, discipline, and results.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">12K</div>
+          <div class="stat-label">Members</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">48</div>
+          <div class="stat-label">Trainers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Classes / Mo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="marquee-dot"></span> Strength Training</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> HIIT</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Yoga Flow</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Cycling</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Boxing</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Pilates</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Mobility</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Strength Training</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> HIIT</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Yoga Flow</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Cycling</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Boxing</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Pilates</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Mobility</div>
+    </div>
+  </div>
+
+  <!-- CLASSES -->
+  <section class="classes" id="classes">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">OUR CLASSES</h2>
+    <div class="classes-grid">
+      <div class="class-card card-strength">
+        <div class="class-card-bg"></div>
+        <div class="card-num">01</div>
+        <div class="card-icon">🏋️</div>
+        <div class="card-content">
+          <div class="card-tag">Power · Endurance</div>
+          <div class="card-name">Strength</div>
+          <div class="card-desc">Free weights, machines, and progressive overload programs tailored to your goals.</div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="class-card card-cardio">
+        <div class="class-card-bg"></div>
+        <div class="card-num">02</div>
+        <div class="card-icon">🔥</div>
+        <div class="card-content">
+          <div class="card-tag">Burn · Speed</div>
+          <div class="card-name">HIIT</div>
+          <div class="card-desc">High-intensity interval sessions designed to torch calories and build explosive power.</div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="class-card card-yoga">
+        <div class="class-card-bg"></div>
+        <div class="card-num">03</div>
+        <div class="card-icon">🧘</div>
+        <div class="card-content">
+          <div class="card-tag">Flex · Balance</div>
+          <div class="card-name">Yoga</div>
+          <div class="card-desc">Dynamic flows that improve flexibility, focus, and recovery for every fitness level.</div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div class="cta-strip">
+    <h2>READY TO START YOUR TRANSFORMATION?</h2>
+    <button class="cta-btn">Claim Free Trial</button>
+  </div>
+
+  <!-- TRAINERS -->
+  <section class="trainers" id="trainers">
+    <div class="section-label">Who Guides You</div>
+    <h2 class="section-title">TRAINERS</h2>
+    <div class="trainers-grid">
+      <div class="trainer-card">
+        <div class="trainer-avatar av-1">💪</div>
+        <div class="trainer-name">Marcus Reid</div>
+        <div class="trainer-role">Strength Coach</div>
+        <div class="trainer-bio">Former Olympic lifter with 12+ years coaching athletes at every level. Specializes in powerlifting and muscle hypertrophy.</div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar av-2">⚡</div>
+        <div class="trainer-name">Zoe Nakamura</div>
+        <div class="trainer-role">HIIT Specialist</div>
+        <div class="trainer-bio">Certified in functional fitness and metabolic conditioning. Her sessions are intense, efficient, and never boring.</div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar av-3">🧘</div>
+        <div class="trainer-name">Lena Costa</div>
+        <div class="trainer-role">Yoga & Mobility</div>
+        <div class="trainer-bio">300-hour certified yoga instructor blending movement science with mindfulness for total body balance.</div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar av-4">🥊</div>
+        <div class="trainer-name">Dev Okafor</div>
+        <div class="trainer-role">Boxing Coach</div>
+        <div class="trainer-bio">Pro boxer turned coach. Combines footwork, combinations, and conditioning into addictive training sessions.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="section-label">Plans</div>
+    <h2 class="section-title">SIMPLE PRICING</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-amount">$29</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Gym floor access</li>
+          <li><span class="check">✓</span> 4 group classes/mo</li>
+          <li><span class="check">✓</span> Locker room access</li>
+          <li><span class="check">✓</span> App scheduling</li>
+        </ul>
+        <button class="plan-btn">Get Started</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tier">Pro — Most Popular</div>
+        <div class="price-amount">$69</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Unlimited gym access</li>
+          <li><span class="check">✓</span> Unlimited classes</li>
+          <li><span class="check">✓</span> 1 PT session/month</li>
+          <li><span class="check">✓</span> Nutrition guidance</li>
+        </ul>
+        <button class="plan-btn">Get Started</button>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Elite</div>
+        <div class="price-amount">$129</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Everything in Pro</li>
+          <li><span class="check">✓</span> 4 PT sessions/month</li>
+          <li><span class="check">✓</span> Body composition scans</li>
+          <li><span class="check">✓</span> Priority booking</li>
+        </ul>
+        <button class="plan-btn">Get Started</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">GIM</div>
+    <ul class="footer-links">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Twitter</a></li>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 Gim. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
